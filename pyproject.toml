@@ -32,4 +32,5 @@ include = ["xterra_mjlab*"]
 "xterra_mjlab" = [
   "assets/svanm2/xml/*.xml",
   "assets/svanm2/meshes/*.STL",
+  "assets/svanm2/urdf/*.urdf",
 ]

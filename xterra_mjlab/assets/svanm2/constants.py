@@ -1,8 +1,11 @@
 """xTerra SvanM2 robot constants and configuration for mjlab.
 
-SvanM2 is a quadruped (FL/FR/RL/RR, uniform ``*_hip/thigh/calf_joint``). Uses
-the vendored ``xml/svanm2_mjlab.xml`` (adds ``imu_ang_vel`` / ``imu_lin_vel``
-body-frame sensors so the observation layout matches the rest of the pipeline).
+SvanM2 is a quadruped (FL/FR/RL/RR, uniform ``*_hip/thigh/calf_joint``). This is
+the **M2.4 metal** revision (~13.1 kg, fixed head/lidar/camera). Uses the vendored
+``xml/svanm2_mjlab.xml``, built from the M2.4 description: kinematics, joint limits
+and inertials from ``urdf/svanm2.urdf`` (URDF foot links merged into the shanks),
+foot contact model from the M2.4 MJCF, plus ``imu_ang_vel`` / ``imu_lin_vel``
+body-frame sensors so the observation layout matches the rest of the pipeline.
 
 Actuation uses the SvanM2 parallel-mechanism actuator (a single group over all
 12 leg joints) so simulation reproduces the thigh->calf belt coupling and the
@@ -61,7 +64,7 @@ SVANM2_ACTUATOR_DELAYED_CFG = SvanM2ActuatorCfg(
     delay_update_period=0,
 )
 
-# Nominal ~0.32 m stance.
+# Stance: base ~0.332 m (front) / ~0.333 m (rear) above ground at these angles.
 INIT_STATE = EntityCfg.InitialStateCfg(
     pos=(0.0, 0.0, 0.34),
     joint_pos={

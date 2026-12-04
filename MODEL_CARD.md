@@ -1,5 +1,10 @@
 # Model card — SvanM2 flat velocity policy (mjlab)
 
+> **Superseded robot model.** This policy was trained on the pre-M2.4 SvanM2
+> description (`master` branch: ~10.1 kg, no head/lidar/camera, unlimited joint
+> ranges). It is not valid for the M2.4 model on this branch; retrain with
+> `scripts/train.py`.
+
 A velocity-tracking policy for the SvanM2 quadruped on flat terrain, shipped
 under `checkpoints/svanm2_flat/`.
 
