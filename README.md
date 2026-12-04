@@ -8,17 +8,17 @@ robot registry, and train/play tooling built on mjlab and
 This release includes the **SvanM2** quadruped (**M2.4 metal** revision: ~13.1 kg,
 calibrated joint limits, fixed head/lidar/camera) on flat terrain.
 
-> **Retrain for M2.4.** The policy under `checkpoints/svanm2_flat/` was trained on
-> the previous SvanM2 model (`master` branch, ~10.1 kg, no head) and is **not**
-> valid for this model. Train a new policy with `train.py` below. See
-> `MODEL_CARD.md` for the old policy's provenance.
+> A **pretrained M2.4 flat policy ships** under `checkpoints/svanm2_flat/`
+> (`svanm2_flat.pt` for play, `policy.onnx` for deployment). You can `play` it
+> immediately, or train your own. See `MODEL_CARD.md` for provenance and
+> evaluation. Deployment must clip raw actions to ±10 (see the model card).
 
 ## Steps at a glance
 
 1. Install mjlab (Prerequisites).
 2. `pip install -e .` (Installation).
 3. `list_envs.py` — confirm the task registers.
-4. `train.py` — train a policy, then `play.py` to visualise it.
+4. `play.py` — visualise the shipped policy (or train your own with `train.py`).
 
 ## Prerequisites
 
@@ -81,14 +81,14 @@ python scripts/train.py xTerra-Mjlab-Velocity-Flat-SvanM2 \
 
 ### Play
 
-Visualise a policy you trained:
+Visualise the **shipped** policy:
 
 ```bash
 python scripts/play.py xTerra-Mjlab-Velocity-Flat-SvanM2 \
-    --checkpoint-file <run_dir>/model_<iter>.pt
+    --checkpoint-file checkpoints/svanm2_flat/svanm2_flat.pt
 ```
 
-where `<run_dir>` is the training run directory under `logs/`.
+Or point `--checkpoint-file` at a `model_*.pt` from a run you trained (under `logs/`).
 
 ### Test the robot asset
 
@@ -120,7 +120,7 @@ xterra_mjlab/
 │   └── tasks/velocity/config/svanm2/  # env cfg, RL cfg, task registration
 ├── scripts/                           # train / play / list_envs
 ├── tests/                             # CPU asset checks (pytest; mujoco only)
-├── checkpoints/                       # published policies (pre-M2.4 model)
+├── checkpoints/                       # published policies
 └── licenses/                          # third-party license inventory
 ```
 
