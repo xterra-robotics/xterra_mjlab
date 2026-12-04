@@ -49,4 +49,10 @@ def svanm2_ppo_runner_cfg() -> RslRlOnPolicyRunnerCfg:
         save_interval=50,
         num_steps_per_env=24,
         max_iterations=3000,
+        # Bound raw policy actions. Unclipped, the last action feeds back into
+        # the observation and a few envs can run away (|a| ~ 1e13 at ~iter 500
+        # on SvanM2.4, seed 42), blowing up action_rate_l2 and the value loss.
+        # A healthy policy stays within |a| < ~7, so +/-10 does not bind.
+        # Deployment must apply the same clip before scaling.
+        clip_actions=10.0,
     )
